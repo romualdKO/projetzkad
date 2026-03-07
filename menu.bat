@@ -9,7 +9,7 @@ echo Que voulez-vous faire ?
 echo.
 echo 1. 📦 Initialiser le dataset (première fois)
 echo 2. 🔍 Vérifier le dataset
-echo 3. 🖼️  Visualiser les annotations
+echo 3. 🖼️  Visualizer les annotations
 echo 4. 🔀 Répartir en train/val/test
 echo 5. 🏋️  Entraîner le modèle
 echo 6. 🧪 Tester le modèle
@@ -29,13 +29,13 @@ if "%choice%"=="7" goto webapp
 if "%choice%"=="8" goto docs
 if "%choice%"=="9" goto end
 
-echo Choix invalide!
+echo Choix invalid!
 pause
 goto menu
 
 :init
 echo.
-echo 📦 Initialisation du dataset...
+echo 📦 Initialization du dataset...
 python scripts\setup_dataset.py
 echo.
 echo ✅ Dataset initialisé!
@@ -59,7 +59,7 @@ goto menu
 
 :visualize
 echo.
-echo 🖼️  Visualisation des annotations
+echo 🖼️  Visualization des annotations
 echo.
 echo Quel split ?
 echo 1. Train
@@ -171,7 +171,7 @@ echo 2. Guide d'Annotation
 echo 3. Guide d'Entraînement
 echo 4. Cas d'Usage Marchés CI
 echo 5. Plan de Déploiement
-echo 6. README Complet
+echo 6. README Complete
 set /p doc_choice="Quel document (1-6): "
 
 if "%doc_choice%"=="1" start DEMARRAGE_RAPIDE.md
