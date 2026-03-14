@@ -28,6 +28,7 @@ python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA: {
 ```
 
 **Sortie attendue** :
+
 ```
 PyTorch: 2.9.1+cpu (ou +cu118 si GPU)
 CUDA: False (ou True si GPU disponible)
@@ -40,6 +41,7 @@ python check_dataset.py
 ```
 
 **Structure attendue** :
+
 ```
 dataset_marches_ci/
 ├── train/
@@ -68,21 +70,21 @@ val: val/images
 test: test/images
 
 nc: 7
-names: ['personne', 'vehicule', 'etal', 'chariot', 'obstacle', 'voie_bloquee', 'zone_dense']
+names: ["personne", "vehicle", "etal", "chariot", "obstacle", "voie_bloquee", "zone_dense"]
 ```
 
 ### Paramètres d'Entraînement Expliqués
 
-| Paramètre | Valeur | Signification |
-|-----------|--------|---------------|
-| `--img` | 640 | Taille des images (640x640 pixels) |
-| `--batch` | 16 | Nombre d'images par lot (ajuster selon RAM) |
-| `--epochs` | 100 | Nombre de passages complets sur le dataset |
-| `--data` | marches_ci.yaml | Fichier de configuration du dataset |
-| `--weights` | yolov5s.pt | Modèle pré-entraîné de départ |
-| `--name` | marches_ci_v1 | Nom de l'expérience |
-| `--cache` | | Mise en cache des images (plus rapide) |
-| `--patience` | 10 | Arrêt si pas d'amélioration après 10 epochs |
+| Paramètre    | Valeur          | Signification                               |
+| ------------ | --------------- | ------------------------------------------- |
+| `--img`      | 640             | Taille des images (640x640 pixels)          |
+| `--batch`    | 16              | Nombre d'images par lot (ajuster selon RAM) |
+| `--epochs`   | 100             | Nombre de passages completes sur le dataset  |
+| `--data`     | marches_ci.yaml | Fichier de configuration du dataset         |
+| `--weights`  | yolov5s.pt      | Modèle pré-entraîné de départ               |
+| `--name`     | marches_ci_v1   | Nom de l'expérience                         |
+| `--cache`    |                 | Mise en cache des images (plus rapide)      |
+| `--patience` | 10              | Arrêt si pas d'amélioration après 10 epochs |
 
 ---
 
@@ -177,6 +179,7 @@ Epoch GPU_mem  box_loss  obj_loss  cls_loss  Instances  Size
 ```
 
 **Interprétation** :
+
 - `box_loss` : Erreur sur position des boîtes (doit diminuer)
 - `obj_loss` : Erreur sur présence d'objet (doit diminuer)
 - `cls_loss` : Erreur sur classification (doit diminuer)
@@ -191,7 +194,7 @@ Results:
                  Class     Images  Instances          P          R      mAP50   mAP50-95
                    all        200       2847      0.721      0.685      0.698      0.452
               personne        200       1523      0.812      0.756      0.801      0.523
-              vehicule        200        234      0.745      0.689      0.723      0.461
+              vehicle        200        234      0.745      0.689      0.723      0.461
                   etal        200        456      0.678      0.623      0.654      0.398
                chariot        200        189      0.632      0.598      0.612      0.367
               obstacle        200        267      0.589      0.542      0.571      0.321
@@ -207,7 +210,7 @@ Results:
 
 - **R (Recall)** : % d'objets réels détectés
   - Cible : > 70%
-  - Si trop bas : Objets manqués
+  - Si trop bas : Objects manqués
 
 - **mAP50** : Précision moyenne @ IoU=0.5
   - Cible : > 65%
@@ -237,7 +240,7 @@ runs/train/marches_ci_v1/
 
 ---
 
-## 📈 Étape 5 : Analyse des Résultats
+## 📈 Étape 5 : Analyze des Résultats
 
 ### Graphique results.png
 
@@ -260,11 +263,13 @@ runs/train/marches_ci_v1/
 ```
 
 **Signaux positifs** :
+
 - ✅ Pertes diminuent régulièrement
 - ✅ mAP augmente
 - ✅ Pas d'oscillations extrêmes
 
 **Signaux négatifs** :
+
 - ❌ Pertes stagnent ou augmentent → Overfitting
 - ❌ mAP plafonne rapidement → Dataset trop petit
 - ❌ Oscillations importantes → Learning rate trop élevé
@@ -285,10 +290,11 @@ runs/train/marches_ci_v1/
 ```
 
 **Lecture** :
-- Diagonale : Bonnes détections
-- Hors diagonale : Confusions
 
-**Exemple** : 8 étals détectés comme personnes → Revoir annotations
+- Diagonal : Bonnes détections
+- Hors diagonal : Confusions
+
+**Example** : 8 étals détectés comme personnes → Revoir annotations
 
 ---
 
@@ -316,6 +322,7 @@ python detect.py \
 ```
 
 **Résultats** dans `runs/detect/exp/` :
+
 - Images avec détections dessinées
 - Fichiers `.txt` avec coordonnées
 
@@ -339,7 +346,7 @@ python detect.py \
 
 ---
 
-## 🔧 Étape 7 : Optimisation et Amélioration
+## 🔧 Étape 7 : Optimization et Amélioration
 
 ### Si Précision Trop Basse (< 60%)
 
@@ -350,17 +357,19 @@ python detect.py \
    - Varier conditions
 
 2. **Vérifier annotations**
-   - Visualiser avec `visualize.py`
+   - Visualizer avec `visualize.py`
    - Corriger erreurs
 
 3. **Augmenter epochs**
+
    ```bash
    --epochs 150
    ```
 
 4. **Modèle plus gros**
+
    ```bash
-   --weights yolov5m.pt  # Au lieu de yolov5s.pt
+   --weights yolov5m.pt # Au lieu de yolov5s.pt
    ```
 
 5. **Hyperparamètres**
@@ -373,8 +382,9 @@ python detect.py \
 **Solutions** :
 
 1. **Data Augmentation**
+
    ```bash
-   --hyp data/hyps/hyp.scratch-high.yaml  # Plus d'augmentation
+   --hyp data/hyps/hyp.scratch-high.yaml # Plus d'augmentation
    ```
 
 2. **Dropout**
@@ -385,7 +395,7 @@ python detect.py \
 
 4. **Early Stopping**
    ```bash
-   --patience 5  # Arrêter plus tôt
+   --patience 5 # Arrêter plus tôt
    ```
 
 ### Si Trop Lent
@@ -393,18 +403,21 @@ python detect.py \
 **Solutions** :
 
 1. **Réduire batch size**
+
    ```bash
-   --batch 8  # Au lieu de 16
+   --batch 8 # Au lieu de 16
    ```
 
 2. **Modèle plus petit**
+
    ```bash
-   --weights yolov5n.pt  # YOLOv5 nano
+   --weights yolov5n.pt # YOLOv5 nano
    ```
 
 3. **Résolution inférieure**
+
    ```bash
-   --img 416  # Au lieu de 640
+   --img 416 # Au lieu de 640
    ```
 
 4. **Utiliser GPU** ou **Google Colab**
@@ -435,20 +448,20 @@ MODEL_PATH = YOLOV5_ROOT / "webapp" / "models" / "marches_ci_best.pt"
 ```python
 # Anciennes classes (COCO 80 classes)
 CLASS_NAMES_FR = {
-    'person': 'personne',
-    'car': 'voiture',
+    "person": "personne",
+    "car": "voiture",
     # ... 80 classes
 }
 
 # Nouvelles classes (7 classes marchés)
 CLASS_NAMES_FR = {
-    'personne': 'personne',
-    'vehicule': 'véhicule',
-    'etal': 'étal',
-    'chariot': 'chariot',
-    'obstacle': 'obstacle',
-    'voie_bloquee': 'voie bloquée',
-    'zone_dense': 'zone dense'
+    "personne": "personne",
+    "vehicle": "véhicule",
+    "etal": "étal",
+    "chariot": "chariot",
+    "obstacle": "obstacle",
+    "voie_bloquee": "voie bloquée",
+    "zone_dense": "zone dense",
 }
 ```
 
@@ -467,24 +480,24 @@ Ouvrir http://localhost:8001 et tester avec webcam !
 
 ### Objectifs Réalistes
 
-| Métrique | Minimum | Bon | Excellent |
-|----------|---------|-----|-----------|
-| **mAP50** | 60% | 70% | 80%+ |
-| **Précision** | 65% | 75% | 85%+ |
-| **Rappel** | 65% | 75% | 85%+ |
-| **Vitesse (CPU)** | 5 FPS | 10 FPS | 15 FPS |
-| **Vitesse (GPU)** | 30 FPS | 50 FPS | 100 FPS |
+| Métrique          | Minimum | Bon    | Excellent |
+| ----------------- | ------- | ------ | --------- |
+| **mAP50**         | 60%     | 70%    | 80%+      |
+| **Précision**     | 65%     | 75%    | 85%+      |
+| **Rappel**        | 65%     | 75%    | 85%+      |
+| **Vitesse (CPU)** | 5 FPS   | 10 FPS | 15 FPS    |
+| **Vitesse (GPU)** | 30 FPS  | 50 FPS | 100 FPS   |
 
-### Comparaison Modèles
+### Comparison Modèles
 
-| Modèle | Taille | mAP50 | Vitesse CPU | Vitesse GPU |
-|--------|--------|-------|-------------|-------------|
-| YOLOv5n | 1.9M | 60% | 15 FPS | 120 FPS |
-| YOLOv5s | 7.2M | 70% | 10 FPS | 80 FPS |
-| YOLOv5m | 21M | 75% | 5 FPS | 50 FPS |
-| YOLOv5l | 46M | 78% | 2 FPS | 30 FPS |
+| Modèle  | Taille | mAP50 | Vitesse CPU | Vitesse GPU |
+| ------- | ------ | ----- | ----------- | ----------- |
+| YOLOv5n | 1.9M   | 60%   | 15 FPS      | 120 FPS     |
+| YOLOv5s | 7.2M   | 70%   | 10 FPS      | 80 FPS      |
+| YOLOv5m | 21M    | 75%   | 5 FPS       | 50 FPS      |
+| YOLOv5l | 46M    | 78%   | 2 FPS       | 30 FPS      |
 
-**Recommandation** : YOLOv5s pour équilibre précision/vitesse
+**Recommendation** : YOLOv5s pour équilibre précision/vitesse
 
 ---
 
@@ -493,23 +506,26 @@ Ouvrir http://localhost:8001 et tester avec webcam !
 ### Erreur : CUDA out of memory
 
 **Solution** :
+
 ```bash
---batch 8  # Réduire batch size
+--batch 8 # Réduire batch size
 # Ou
---img 416  # Réduire résolution
+--img 416 # Réduire résolution
 ```
 
 ### Erreur : Dataset not found
 
 **Solution** :
+
 ```bash
 # Vérifier chemin dans marches_ci.yaml
-path: ../dataset_marches_ci  # Relatif à yolov5/
+path: ../dataset_marches_ci # Relatif à yolov5/
 ```
 
 ### Performances Médiocres
 
 **Checklist** :
+
 - [ ] Dataset >1000 images ?
 - [ ] Annotations correctes ?
 - [ ] Toutes classes représentées ?
@@ -531,4 +547,4 @@ path: ../dataset_marches_ci  # Relatif à yolov5/
 
 **Bon entraînement ! 💪🚀**
 
-*Questions ? Consultez [TROUBLESHOOTING.md](webapp/TROUBLESHOOTING.md)*
+_Questions ? Consultez [TROUBLESHOOTING.md](webapp/TROUBLESHOOTING.md)_
